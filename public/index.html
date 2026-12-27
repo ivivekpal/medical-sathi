@@ -5,186 +5,237 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MEDICAL SATHI</title>
 <style>
-:root{--ink:#22333f;--mute:#5c6e7a;--teal:#0b7a75;--mint:#e3f6f1;--line:#d5e6e3;--red:#c81e2b;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:130px}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-header{position:sticky;top:env(safe-area-inset-top,0);background:#fff;z-index:5;border-bottom:1px solid var(--line)}
+:root{--ink:#161a33;--mute:#5c6e7a;--teal:#1f5fe0;--mint:#edf0ff;--line:#e3e6f5;--red:#c81e2b;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:#f6f7fd;color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0);background:#fff;z-index:5;border-bottom:1px solid var(--line);box-shadow:0 2px 14px #1f5fe014}
 .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:8px 16px}
-.strip{background:var(--mint);font-size:14px}a{color:var(--teal)}
-nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap}nav a{text-decoration:none;color:var(--ink)}
+.strip{background:var(--mint);font-size:14px}
+a{color:var(--teal)}
+nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:20px}
+nav a:hover{background:var(--mint)}
 .logo{font-weight:800;font-size:21px;color:var(--teal)}
-button,.btn{font:600 15px system-ui,sans-serif;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:8px;padding:9px 16px;cursor:pointer;text-decoration:none}
-.alt{background:#fff;color:var(--teal)}.sos{background:var(--red);border-color:var(--red)}
+button,.btn{font:600 15px system-ui,-apple-system,sans-serif;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:30px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.alt{background:#fff;color:var(--teal)}
+.sos{background:var(--red);border-color:var(--red)}
 section,footer{max-width:1100px;margin:auto;padding:44px 16px}
-h1{font-size:clamp(30px,5.5vw,52px);line-height:1.12;max-width:18ch;margin:0 0 14px}h2{margin:0 0 18px;font-size:28px}h3{margin:0 0 4px}
+h1{font-size:clamp(30px,5.5vw,52px);line-height:1.12;max-width:18ch;margin:0 0 14px}
+h2{margin:0 0 18px;font-size:28px}
+h3{margin:0 0 4px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
-.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.card p{margin:0}.muted{color:var(--mute);font-size:14px}
+.card{border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:#fff;box-shadow:0 8px 24px #2a2f7012;transition:transform .2s}
+.tilt:hover{transform:perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-4px)}
+.cube{font-size:34px;width:68px;height:68px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#fff,#dfe3ff);box-shadow:6px 8px 0 #b9bff2}
+.card p{margin:0}
+.muted{color:var(--mute);font-size:14px}
 .tag{background:var(--mint);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:600}
 .av{width:48px;height:48px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:800;color:var(--teal)}
 .stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-weight:600}
 input,select,textarea{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
 label{display:block;font-size:14px;font-weight:600}
 .filters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
-dialog{border:0;border-radius:16px;padding:20px;width:min(480px,94vw);max-height:90vh;color:var(--ink)}dialog::backdrop{background:#10262699}
-dialog form{display:grid;gap:10px}.days{display:flex;flex-wrap:wrap;gap:10px}.days input{width:auto}
-.warn{border-left:4px solid var(--red);padding:8px 12px;background:#fff5f5;font-size:14px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(480px,94vw);max-height:90vh;color:var(--ink)}
+dialog::backdrop{background:#10262699}
+dialog form{display:grid;gap:10px}
+.days{display:flex;flex-wrap:wrap;gap:10px}
+.days input{width:auto}
+.warn{border-left:4px solid var(--red);padding:8px 12px;background:#fff5f5;font-size:14px;color:var(--ink);border-radius:8px}
 ol{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding-left:20px;font-weight:600}
 .wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#0f7a3d;border-color:#0f7a3d;z-index:6}
 footer{border-top:1px solid var(--line);padding-bottom:90px}
 :focus-visible{outline:3px solid #f0a202;outline-offset:2px}
+#home{margin-top:16px;border-radius:28px;background:linear-gradient(125deg,#1746c9,#6d35d9 60%,#b32b8f);color:#fff;max-width:1070px;width:calc(100% - 24px)}
+#home .btn{background:#fff;color:#1746c9;border-color:#fff}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.tilt:hover{transform:none}}
 </style>
 </head>
 <body>
 <header>
-<div class="row strip"><span>24/7 helpline <a id="hot"></a> · Ambulance <a href="tel:108">108</a> · Emergency <a href="tel:112">112</a></span><button class="sos" data-open="sos">Emergency Callback / SOS</button></div>
-<div class="row"><span class="logo">✚ MEDICAL SATHI</span>
-<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#doctors">Find Doctors</a><a href="#services">Book Appointment</a><a href="#" data-add>Admin</a></nav>
-<button data-open="opd">Book Now</button></div>
+  <div class="row strip">
+    <span>24/7 helpline <a id="hot"></a> · Ambulance <a href="tel:108">108</a> · Emergency <a href="tel:112">112</a></span>
+    <button type="button" class="sos" data-open="sos">Emergency Callback / SOS</button>
+  </div>
+  <div class="row">
+    <span class="logo">✚ MEDICAL SATHI</span>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#hospitals">Hospitals</a>
+      <a href="#services">Services</a>
+      <a href="#doctors">Find Doctors</a>
+      <a href="#services">Book Appointment</a>
+      <a href="#inbox" data-add>Admin</a>
+    </nav>
+    <button type="button" data-open="opd">Book Now</button>
+  </div>
 </header>
 
 <section id="home">
-<h1>Your Trusted 24/7 Healthcare Companion — Care When It Matters Most.</h1>
-<p>Find doctors, request an ambulance, book OPD or IPD visits and lab tests, and ask for medicine delivery.</p>
-<a class="btn" href="#doctors">Find a Doctor</a> <button class="sos" data-open="amb">24/7 Emergency Ambulance</button>
-<div class="stats"><span>🕑 24/7 emergency support</span><span>🩺 Specialist directory</span><span>📍 Kanpur and Kanpur Dehat</span><span>₹ Listed fees shown</span></div>
-<p class="warn">Online requests are not watched by an ambulance service. In an emergency, call 108 or 112.</p>
+  <h1>Your Trusted 24/7 Healthcare Companion — Care When It Matters Most.</h1>
+  <p>Find doctors, request an ambulance, book OPD or IPD visits and lab tests, and ask for medicine delivery.</p>
+  <a class="btn" href="#doctors">Find a Doctor</a>
+  <button type="button" class="sos" data-open="amb">24/7 Emergency Ambulance</button>
+  <div class="stats">
+    <span>🕑 24/7 emergency support</span>
+    <span>🩺 Specialist directory</span>
+    <span>📍 Kanpur and Kanpur Dehat</span>
+    <span>₹ Listed fees shown</span>
+  </div>
+  <p class="warn">Online requests are not watched by an ambulance service. In an emergency, call 108 or 112.</p>
 </section>
 
-<section id="services"><h2>Services</h2><div class="grid" id="svc"></div></section>
-
-<section id="doctors"><h2>Find a Doctor</h2>
-<div class="filters">
-<input id="q" placeholder="Need, name, clinic or city (e.g. skin)" aria-label="Search">
-<select id="fs" aria-label="Specialization"></select>
-<select id="fd" aria-label="District"></select>
-<select id="fa" aria-label="Area"></select>
-<select id="so" aria-label="Sort"><option value="">Best match</option><option value="1">Fee: low to high</option><option value="-1">Fee: high to low</option></select>
-</div>
-<p><button class="alt" data-add id="addbtn" hidden>Add a doctor</button> <button class="alt" id="out" hidden>Log out</button> <span class="muted" id="count"></span></p>
-<div class="grid" id="list"></div>
-<p class="muted">Listings and approximate fees were collected from Practo, HexaHealth and Apollo 24|7 pages on 27 December 2026. This is a partial list, not verified, and these doctors and hospitals are not MEDICAL SATHI partners. Confirm with the clinic before visiting.</p>
+<section id="hospitals">
+  <h2>Hospitals near you</h2>
+  <div class="filters">
+    <input id="hq" placeholder="Search hospital, area or speciality" aria-label="Search hospitals">
+    <select id="hd" aria-label="District">
+      <option value="">Both districts</option>
+      <option value="N">Kanpur Nagar</option>
+      <option value="D">Kanpur Dehat</option>
+    </select>
+  </div>
+  <p class="muted">Tap a name to search for photos. Tap Map for the location.</p>
+  <div class="grid" id="hosp"></div>
+  <p class="muted">A partial list from public sources, checked 27 December 2026. These hospitals are not MEDICAL SATHI partners. Call to confirm services.</p>
 </section>
 
-<section id="inbox" hidden><h2>Admin: incoming requests</h2><div class="grid" id="in"></div></section>
-<section id="reports"><h2>Reports and health history</h2><p class="muted">Your requests from this browser. Digital reports will appear here once a records system is connected.</p><div class="grid" id="hist"></div></section>
+<section id="services">
+  <h2>Services</h2>
+  <div class="grid" id="svc"></div>
+</section>
 
-<section id="about"><h2>About MEDICAL SATHI</h2><p><b>Head office:</b> Rania, Kanpur Dehat, Uttar Pradesh<br><b>Contact:</b> <a href="tel:+916392615114">+91 6392615114</a></p></section>
+<section id="doctors">
+  <h2>Find a Doctor</h2>
+  <div class="filters">
+    <input id="q" placeholder="Need, name, clinic or city (e.g. skin)" aria-label="Search">
+    <select id="fs" aria-label="Specialization"></select>
+    <select id="fd" aria-label="District"></select>
+    <select id="fa" aria-label="Area"></select>
+    <select id="so" aria-label="Sort">
+      <option value="">Best match</option>
+      <option value="1">Fee: low to high</option>
+      <option value="-1">Fee: high to low</option>
+    </select>
+  </div>
+  <p>
+    <button type="button" class="alt" data-add id="addbtn" hidden>Add a doctor</button>
+    <button type="button" class="alt" id="out" hidden>Log out</button>
+    <span class="muted" id="count"></span>
+  </p>
+  <div class="grid" id="list"></div>
+  <p class="muted">Listings and approximate fees were collected from Practo, HexaHealth and Apollo 24|7 pages on 27 December 2026. This is a partial list, not verified, and these doctors and hospitals are not MEDICAL SATHI partners. Confirm with the clinic before visiting.</p>
+</section>
 
-<section><h2>How it works</h2><ol><li>Select a service or doctor</li><li>Choose date and time</li><li>Get confirmation</li><li>Get care</li></ol></section>
+<section id="inbox" hidden>
+  <h2>Admin: incoming requests</h2>
+  <div class="grid" id="in"></div>
+</section>
 
-<footer><div class="grid">
-<div><h3>MEDICAL SATHI</h3><p>A companion for patients and families to reach care quickly.</p></div>
-<div><h3>Quick links</h3><a href="#services">Services</a><br><a href="#doctors">Find Doctors</a><br><a href="#reports">History</a></div>
-<div><h3>Emergency</h3><p>Ambulance 108, national emergency 112</p><h3>Service areas</h3><p>Kanpur Nagar, Kanpur Dehat</p><p>Head office: Rania, Kanpur Dehat<br><a href="tel:+916392615114">+91 6392615114</a></p></div>
-</div><p class="muted">Disclaimer: MEDICAL SATHI is a booking and information platform. It does not give medical advice, diagnosis or treatment.</p></footer>
+<section id="reports">
+  <h2>Reports and health history</h2>
+  <p class="muted">Your requests from this browser. Digital reports will appear here once a records system is connected.</p>
+  <div class="grid" id="hist"></div>
+</section>
+
+<section id="about">
+  <h2>About MEDICAL SATHI</h2>
+  <p><b>Head office:</b> Rania, Kanpur Dehat, Uttar Pradesh<br><b>Contact:</b> <a href="tel:+916392615114">+91 6392615114</a></p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol>
+    <li>Select a service or doctor</li>
+    <li>Choose date and time</li>
+    <li>Get confirmation</li>
+    <li>Get care</li>
+  </ol>
+</section>
+
+<footer>
+  <div class="grid">
+    <div>
+      <h3>MEDICAL SATHI</h3>
+      <p>A companion for patients and families to reach care quickly.</p>
+    </div>
+    <div>
+      <h3>Quick links</h3>
+      <a href="#services">Services</a><br>
+      <a href="#doctors">Find Doctors</a><br>
+      <a href="#reports">History</a>
+    </div>
+    <div>
+      <h3>Emergency</h3>
+      <p>Ambulance 108, national emergency 112</p>
+      <h3>Service areas</h3>
+      <p>Kanpur Nagar, Kanpur Dehat</p>
+      <p>Head office: Rania, Kanpur Dehat<br><a href="tel:+916392615114">+91 6392615114</a></p>
+    </div>
+  </div>
+  <p class="muted">Disclaimer: MEDICAL SATHI is a booking and information platform. It does not give medical advice, diagnosis or treatment.</p>
+</footer>
+
 <a class="btn wa" id="wa" target="_blank" rel="noopener">WhatsApp us</a>
 <dialog id="dlg"></dialog>
 
 <script>
-const HOTLINE='+916392615114', WHATSAPP='916392615114';
-const $=s=>document.querySelector(s), dlg=$('#dlg');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-$('#hot').textContent='+91 6392615114';
-$('#hot').href='tel:'+HOTLINE;
-$('#wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hello MEDICAL SATHI, I need help.');
+const HOTLINE = '+916392615114';
+const WHATSAPP = '916392615114';
+const $ = (s) => document.querySelector(s);
+const dlg = $('#dlg');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-const SPECS=['General Physician','Cardiologist','Orthopedic','Pediatrician','Gynecologist','Dermatologist','ENT','Dentist'];
-const NEED={'General Physician':'fever cold cough sugar bp weakness','Cardiologist':'heart chest bp','Orthopedic':'bone joint knee back fracture','Pediatrician':'child baby vaccine','Gynecologist':'pregnancy period women','Dermatologist':'skin hair acne allergy','ENT':'ear nose throat','Dentist':'tooth teeth gum'};
-const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-let docs=[], admin=false, hist=load('ms_hist',[]);
-async function api(url,method='GET',data){
-const res=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:data&&JSON.stringify(data)});
-const out=await res.json();if(!res.ok)throw Error(out.error);return out}
+$('#hot').textContent = '+91 6392615114';
+$('#hot').href = 'tel:' + HOTLINE;
+$('#wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hello MEDICAL SATHI, I need help.');
 
-function options(el,label,vals){const v=el.value;el.innerHTML=`<option value="">${label}</option>`+[...new Set(vals)].sort().map(x=>`<option>${esc(x)}</option>`).join('');el.value=vals.includes(v)?v:''}
-function filters(){options($('#fs'),'All specializations',docs.map(d=>d.spec));options($('#fd'),'All districts',docs.map(d=>d.city));options($('#fa'),'All areas',docs.filter(d=>!$('#fd').value||d.city==$('#fd').value).map(d=>d.area))}
-const ampm=t=>{if(!t)return'';let[h,m]=t.split(':');return(h%12||12)+':'+m+(h<12?' AM':' PM')};
-function render(){
-filters();
-const words=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean);
-const score=d=>words.reduce((n,w)=>n+(d.spec.toLowerCase().includes(w)?5:0)+((NEED[d.spec]||'').split(' ').some(k=>k.startsWith(w))?4:0)+(d.name.toLowerCase().includes(w)?3:0)+((d.clinic+' '+d.area+' '+d.city).toLowerCase().includes(w)?2:0),0);
-const so=+$('#so').value;
-const out=docs.filter(d=>(!words.length||score(d))&&(!$('#fs').value||d.spec==$('#fs').value)&&(!$('#fd').value||d.city==$('#fd').value)&&(!$('#fa').value||d.area==$('#fa').value))
-.sort((a,b)=>so?(+a.fee?so*a.fee:1e9)-(+b.fee?so*b.fee:1e9):score(b)-score(a));
-$('#count').textContent=out.length+' found';
-$('#list').innerHTML=out.map(d=>`<article class="card"><div class="av">${esc(d.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div><h3>Dr. ${esc(d.name)}</h3><span class="muted">${esc(d.qual)}</span><span class="tag">${esc(d.spec)}</span>
-<p>${d.days.length?`${esc(d.days.join(', '))}<br>${ampm(d.t1)} – ${ampm(d.t2)}${d.t3?` and ${ampm(d.t3)} – ${ampm(d.t4)}`:''}`:'Days and timings: confirm with the clinic'}</p><p>📍 ${esc(d.clinic)}, ${esc(d.area)}, ${esc(d.city)}</p>
-<p><b>${+d.fee?'Clinic fee ₹'+ +d.fee:'Fee not listed'}</b>${+d.online?` · Video ₹${+d.online}`:''}</p>${d.note?`<p class="muted">${esc(d.note)}</p>`:''}
-<div><button data-open="opd" data-doc="${d.id}">Book Appointment</button> ${admin?`<button class="alt" data-edit="${d.id}">Edit</button> <button class="alt" data-del="${d.id}">Delete</button>`:''}</div></article>`).join('')||'<p>No doctors match. Clear a filter or try another word.</p>';
-}
-
-const field=(n,l,type='text',extra='required',val='')=>`<label>${l}<input name="${n}" type="${type}" value="${esc(val)}" ${extra}></label>`;
-const pick=(n,l,arr,sel)=>`<label>${l}<select name="${n}">${arr.map(x=>`<option${x==sel?' selected':''}>${x}</option>`).join('')}</select></label>`;
-const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const when=()=>field('date','Date','date',`required min="${today()}"`)+field('time','Preferred time','time');
-const addr=l=>`<label>${l}<textarea name="address" required></textarea></label>`;
-const S={
-sos:['🚨','Emergency Callback','Ask for an urgent call back.',()=>pick('urgency','What is happening?',['Breathing or chest problem','Accident or injury','Unconscious person','Other'])],
-amb:['🚑','Ambulance Booking','Basic, oxygen or ICU ambulance.',()=>addr('Pickup location')+pick('type','Ambulance type',['Basic','Oxygen','ICU'])+field('km','Approximate distance (km)','number','required min="1" value="5"')+'<b id="fare"></b>'],
-opd:['🏥','OPD / IPD Appointment','Book a hospital or clinic slot.',d=>(d?`<p>Dr. ${esc(d.name)} (${esc(d.days.join(', '))})</p>`:pick('doctor','Doctor',docs.map(x=>'Dr. '+esc(x.name))))+pick('visit','Visit type',d&&!+d.online?['OPD clinic visit','IPD admission']:['OPD clinic visit','Online video consult','IPD admission'])+when()],
-lab:['🧪','Lab Tests','Home sample collection.',()=>pick('test','Test category',['Blood tests','Diabetes profile','Thyroid profile','Heart profile','Full body checkup'])+addr('Collection address')+when()],
-med:['💊','Medicine Delivery','Send a prescription for doorstep delivery.',()=>field('rx','Prescription (photo or PDF; only the file name is kept)','file','required accept="image/*,.pdf"')+addr('Delivery address')]
+const SPECS = ['General Physician', 'Cardiologist', 'Orthopedic', 'Pediatrician', 'Gynecologist', 'Dermatologist', 'ENT', 'Dentist'];
+const NEED = {
+  'General Physician': 'fever cold cough sugar bp weakness',
+  Cardiologist: 'heart chest bp',
+  Orthopedic: 'bone joint knee back fracture',
+  Pediatrician: 'child baby vaccine',
+  Gynecologist: 'pregnancy period women',
+  Dermatologist: 'skin hair acne allergy',
+  ENT: 'ear nose throat',
+  Dentist: 'tooth teeth gum'
 };
-$('#svc').innerHTML=Object.entries(S).map(([k,s])=>`<div class="card"><span style="font-size:30px">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p><button class="${k=='sos'?'sos':''}" data-open="${k}">Request</button></div>`).join('')+'<div class="card"><span style="font-size:30px">📄</span><h3>Reports and History</h3><p>See past requests.</p><a class="btn alt" href="#reports">View history</a></div>';
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+let docs = [];
+let admin = false;
+let hist = load('ms_hist', []);
 
-function show(title,body,done){dlg.innerHTML=`<form><h2>${title}</h2>${body}<div><button>${done}</button> <button type="button" class="alt" data-close>Close</button></div></form>`;dlg.open||dlg.showModal();return dlg.querySelector('form')}
-function book(k,d){
-const s=S[k], urgent=k=='sos'||k=='amb';
-const f=show(s[1],(urgent?'<p class="warn">This form does not dispatch anything by itself. Call <a href="tel:108">108</a> or <a href="tel:112">112</a> now.</p>':'')+field('patient','Patient name')+field('phone','Mobile number','tel','required pattern="[0-9+ ]{10,15}"')+s[3](d),'Save request');
-if(k=='amb'){const calc=()=>{const [b,r]={Basic:[800,20],Oxygen:[1200,30],ICU:[2500,50]}[f.elements.type.value];$('#fare').textContent='Illustrative fare: ₹'+(b+r*(+f.elements.km.value||0))};f.oninput=calc;calc()}
-f.onsubmit=async e=>{e.preventDefault();
-const x=Object.fromEntries(new FormData(f));
-if(x.date&&d&&d.days.length&&!d.days.includes(DAYS[(new Date(x.date+'T12:00').getDay()+6)%7])){alertBox(f,'The doctor is not available that day. Choose '+d.days.join(', ')+'.');return}
-const info=[d?'Dr. '+d.name:x.doctor,x.visit,x.date,x.time,x.type,x.km&&x.km+' km',x.test,x.urgency,x.address,x.rx&&x.rx.name].filter(Boolean).join(', ');
-let ref;try{ref=(await api('/api/requests','POST',{title:s[1],patient:x.patient,phone:x.phone,details:info})).ref}catch(err){return alertBox(f,'Not sent: '+err.message+'. Please call us.')}
-hist.unshift({ref,title:s[1],info});save('ms_hist',hist);history_();
-show('Request received',`<p>Reference <b>${esc(ref)}</b></p><p class="warn">It is not confirmed until our team calls you.</p>`,'Done').onsubmit=e=>{e.preventDefault();dlg.close()}};
-}
-function alertBox(f,m){let p=f.querySelector('[role=alert]')||f.appendChild(Object.assign(document.createElement('p'),{className:'warn',role:'alert'}));p.setAttribute('role','alert');p.textContent=m}
-function history_(){$('#hist').innerHTML=hist.map(h=>`<div class="card"><b>${esc(h.title)}</b><p>${esc(h.info)}</p><span class="muted">${h.ref}</span><button class="alt" data-cancel="${h.ref}">Remove</button></div>`).join('')||'<p>No requests yet. Choose a service above to make one.</p>'}
-
-function editDoc(d){
-const other=d&&!SPECS.includes(d.spec), v=d||{days:DAYS.slice(0,6),t1:'10:00',t2:'14:00'};
-const f=show(d?'Edit doctor':'Add doctor',field('name','Doctor name (without “Dr.”)','text','required',v.name)+field('qual','Qualification','text','required',v.qual)+pick('spec','Specialization',[...SPECS,'Other'],other?'Other':v.spec)+field('custom','If Other, type the specialization','text','',other?v.spec:'')+
-`<div class="days">${DAYS.map(x=>`<label><input type="checkbox" name="days" value="${x}" ${v.days.includes(x)?'checked':''}> ${x}</label>`).join('')}</div>`+
-field('t1','Start time','time','required',v.t1)+field('t2','End time','time','required',v.t2)+field('t3','Evening start (optional)','time','',v.t3)+field('t4','Evening end (optional)','time','',v.t4)+
-field('clinic','Clinic or hospital name','text','required',v.clinic)+field('area','Area / locality','text','required',v.area)+field('city','City / district','text','required',v.city)+
-field('fee','Clinic fee (₹)','number','required min="0"',v.fee)+field('online','Video consult fee (₹, optional)','number','min="0"',v.online||'')+field('note','Booking note (optional)','text','',v.note),d?'Save changes':'Add doctor');
-f.onsubmit=e=>{e.preventDefault();
-const fd=new FormData(f), x=Object.fromEntries(fd);x.days=fd.getAll('days');
-if(x.spec=='Other')x.spec=x.custom.trim();delete x.custom;
-if(!x.spec)return alertBox(f,'Type the specialization.');
-if(!x.days.length)return alertBox(f,'Choose at least one day.');
-if(x.t2<=x.t1||!x.t3!=!x.t4||(x.t3&&x.t4<=x.t3))return alertBox(f,'Each session needs a start time and a later end time.');
-x.id=d?d.id:'d'+Date.now();
-publish(d?docs.map(o=>o.id==d.id?x:o):[x,...docs]).then(()=>{dlg.close();
-['q','fs','fd','fa','so'].forEach(i=>$('#'+i).value='');render();$('#doctors').scrollIntoView()}).catch(err=>alertBox(f,'Not saved: '+err.message))};
+async function api(url, method = 'GET', data) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (data !== undefined) opts.body = JSON.stringify(data);
+  const res = await fetch(url, opts);
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(out.error || res.statusText || 'Request failed');
+  return out;
 }
 
-document.addEventListener('click',e=>{
-const t=e.target.closest('button,a');if(!t)return;const a=t.dataset;
-if(a.open)book(a.open,docs.find(d=>d.id==a.doc));
-if('add' in a){e.preventDefault();admin?editDoc():login()}
-if(a.done)api('/api/requests/'+a.done,'DELETE').then(inbox).catch(err=>alert(err.message));
-if(a.edit)editDoc(docs.find(d=>d.id==a.edit));
-if(a.del){if(!a.sure){a.sure=1;t.textContent='Tap again to delete';return}publish(docs.filter(d=>d.id!=a.del)).catch(err=>alert('Not deleted: '+err.message))}
-if(a.cancel){hist=hist.filter(h=>h.ref!=a.cancel);save('ms_hist',hist);history_()}
-if('close' in a)dlg.close();
-});
-['q','fs','fd','fa','so'].forEach(i=>$('#'+i).oninput=render);
-async function publish(list){await api('/api/doctors','PUT',{list});docs=list;render()}
-async function inbox(){if(!admin)return;const list=await api('/api/requests');
-$('#in').innerHTML=list.map(q=>`<div class="card"><b>${esc(q.title)}</b><p>${esc(q.patient)} · <a href="tel:${esc(q.phone)}">${esc(q.phone)}</a></p><p>${esc(q.details)}</p><span class="muted">${esc(new Date(q.at).toLocaleString())}</span><button class="alt" data-done="${esc(q.ref)}">Mark done and remove</button></div>`).join('')||'<p>No requests yet.</p>'}
-function setAdmin(v){admin=v;$('#addbtn').hidden=$('#out').hidden=$('#inbox').hidden=!v;render();inbox()}
-function login(){const f=show('Admin login',field('email','Email','email')+field('password','Password','password'),'Log in');
-f.onsubmit=e=>{e.preventDefault();api('/api/login','POST',{email:f.elements.email.value,password:f.elements.password.value}).then(()=>{dlg.close();setAdmin(true)}).catch(err=>alertBox(f,err.message))}}
-$('#out').onclick=()=>api('/api/logout','POST',{}).then(()=>setAdmin(false));
-setInterval(()=>inbox().catch(()=>{}),30000);
-history_();
-(async()=>{try{docs=await api('/api/doctors');setAdmin((await api('/api/me')).admin)}catch{$('#list').innerHTML='<p>Cannot reach the server. Run “node server.js” and open http://localhost:3000</p>'}})();
-</script>
-</body>
-</html>
+const gimg = (q) => 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q);
+const gmap = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+
+const HOSP = [
+  ['LLR (Hallet) Hospital', 'Swaroop Nagar', 'N', 'Government', 'Medicine, Surgery, Orthopedics, Eye, ENT, Skin', '1000+ beds, ICU, casualty, burn unit', ''],
+  ['Ursula Horsman Memorial Hospital', 'The Mall, Parade', 'N', 'Government', 'General district hospital', '', ''],
+  ['Regency Hospital', 'A-2 Sarvodaya Nagar', 'N', 'Private', 'Cardiology, Neurology, Oncology, Kidney, Orthopedics', '550+ beds, 24h emergency, ICU', ''],
+  ['Regency Hospital Govind Nagar', 'Block K, Govind Nagar', 'N', 'Private', 'Multispeciality', '24x7 emergency', ''],
+  ['Apollo Spectra Hospital', 'Chunniganj', 'N', 'Private', 'Orthopedics, Gynecology, Cardiology', '', ''],
+  ['Fortune Hospital', 'Sharda Nagar', 'N', 'Private', 'Gastroenterology, Neurosciences, Cardiology', '', ''],
+  ['The Panacea Hospital', 'Kakadeo', 'N', 'Private', 'Neuro and Spine', '', '05122501355'],
+  ['Madhuraj Hospital', 'Swaroop Nagar', 'N', 'Private', 'Cardiology, Gastroenterology, Pediatrics', '', ''],
+  ['Rama Hospital and Research Centre', 'Lakhanpur', 'N', 'Private', 'Multispeciality', '', ''],
+  ['Paras Hospital', 'Baikunthpur, Bithoor Road', 'N', 'Private', 'Multispeciality', '', ''],
+  ['KPM Hospital', 'Birhana Road', 'N', 'Private', '', '', ''],
+  ['District Hospital (Male)', 'Akbarpur', 'D', 'Government', 'General district hospital', '', ],
+  ['District Female Hospital', 'Akbarpur', 'D', 'Government', 'Obstetrics and Gynaecology', '', ],
+  ['CHC Akbarpur', 'Mati Road, Akbarpur', 'D', 'Government', 'Emergency, General Medicine', '', ],
+  ['Rajawat Multi Super Speciality Hospital', 'Bisayakpur, Akbarpur / Rania', 'D', 'Private', 'Multispeciality', '', ],
+  ['Anantraj Hospital', 'Near Over Bridge, Akbarpur', 'D', 'Private', '', '', ],
+  ['Nova Grace Hospital', 'Mati Road, Akbarpur', 'D', 'Private', '', '', ],
+  ['Pushpey Hospital', 'Gandhi Nagar, Akbarpur', 'D', 'Private', '', '', '7
