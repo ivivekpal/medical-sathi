@@ -1,88 +1,467 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MEDICAL SATHI</title>
-<style>
-:root{--ink:#22333f;--mute:#5c6e7a;--teal:#0b7a75;--mint:#e3f6f1;--line:#d5e6e3;--red:#c81e2b;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:130px}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-header{position:sticky;top:env(safe-area-inset-top,0);background:#fff;z-index:5;border-bottom:1px solid var(--line)}
-.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:8px 16px}
-.strip{background:var(--mint);font-size:14px}a{color:var(--teal)}
-nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap}nav a{text-decoration:none;color:var(--ink)}
-.logo{font-weight:800;font-size:21px;color:var(--teal)}
-button,.btn{font:600 15px system-ui,sans-serif;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:8px;padding:9px 16px;cursor:pointer;text-decoration:none}
-.alt{background:#fff;color:var(--teal)}.sos{background:var(--red);border-color:var(--red)}
-section,footer{max-width:1100px;margin:auto;padding:44px 16px}
-h1{font-size:clamp(30px,5.5vw,52px);line-height:1.12;max-width:18ch;margin:0 0 14px}h2{margin:0 0 18px;font-size:28px}h3{margin:0 0 4px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
-.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.card p{margin:0}.muted{color:var(--mute);font-size:14px}
-.tag{background:var(--mint);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:600}
-.av{width:48px;height:48px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:800;color:var(--teal)}
-.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-weight:600}
-input,select,textarea{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-label{display:block;font-size:14px;font-weight:600}
-.filters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
-dialog{border:0;border-radius:16px;padding:20px;width:min(480px,94vw);max-height:90vh;color:var(--ink)}dialog::backdrop{background:#10262699}
-dialog form{display:grid;gap:10px}.days{display:flex;flex-wrap:wrap;gap:10px}.days input{width:auto}
-.warn{border-left:4px solid var(--red);padding:8px 12px;background:#fff5f5;font-size:14px}
-ol{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding-left:20px;font-weight:600}
-.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#0f7a3d;border-color:#0f7a3d;z-index:6}
-footer{border-top:1px solid var(--line);padding-bottom:90px}
-:focus-visible{outline:3px solid #f0a202;outline-offset:2px}
-</style>
-</head>
-<body>
-<header>
-<div class="row strip"><span>24/7 helpline <a id="hot"></a> · Ambulance <a href="tel:108">108</a> · Emergency <a href="tel:112">112</a></span><button class="sos" data-open="sos">Emergency Callback / SOS</button></div>
-<div class="row"><span class="logo">✚ MEDICAL SATHI</span>
-<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#doctors">Find Doctors</a><a href="#services">Book Appointment</a><a href="#" data-add>Admin</a></nav>
-<button data-open="opd">Book Now</button></div>
-</header>
-
-<section id="home">
-<h1>Your Trusted 24/7 Healthcare Companion — Care When It Matters Most.</h1>
-<p>Find doctors, request an ambulance, book OPD or IPD visits and lab tests, and ask for medicine delivery.</p>
-<a class="btn" href="#doctors">Find a Doctor</a> <button class="sos" data-open="amb">24/7 Emergency Ambulance</button>
-<div class="stats"><span>🕑 24/7 emergency support</span><span>🩺 Specialist directory</span><span>📍 Kanpur and Kanpur Dehat</span><span>₹ Listed fees shown</span></div>
-<p class="warn">Online requests are not watched by an ambulance service. In an emergency, call 108 or 112.</p>
-</section>
-
-<section id="services"><h2>Services</h2><div class="grid" id="svc"></div></section>
-
-<section id="doctors"><h2>Find a Doctor</h2>
-<div class="filters">
-<input id="q" placeholder="Need, name, clinic or city (e.g. skin)" aria-label="Search">
-<select id="fs" aria-label="Specialization"></select>
-<select id="fd" aria-label="District"></select>
-<select id="fa" aria-label="Area"></select>
-<select id="so" aria-label="Sort"><option value="">Best match</option><option value="1">Fee: low to high</option><option value="-1">Fee: high to low</option></select>
-</div>
-<p><button class="alt" data-add id="addbtn" hidden>Add a doctor</button> <button class="alt" id="out" hidden>Log out</button> <span class="muted" id="count"></span></p>
-<div class="grid" id="list"></div>
-<p class="muted">Listings and approximate fees were collected from Practo, HexaHealth and Apollo 24|7 pages on 27 December 2026. This is a partial list, not verified, and these doctors and hospitals are not MEDICAL SATHI partners. Confirm with the clinic before visiting.</p>
-</section>
-
-<section id="inbox" hidden><h2>Admin: incoming requests</h2><div class="grid" id="in"></div></section>
-<section id="reports"><h2>Reports and health history</h2><p class="muted">Your requests from this browser. Digital reports will appear here once a records system is connected.</p><div class="grid" id="hist"></div></section>
-
-<section id="about"><h2>About MEDICAL SATHI</h2><p><b>Head office:</b> Rania, Kanpur Dehat, Uttar Pradesh<br><b>Contact:</b> <a href="tel:+916392615114">+91 6392615114</a></p></section>
-
-<section><h2>How it works</h2><ol><li>Select a service or doctor</li><li>Choose date and time</li><li>Get confirmation</li><li>Get care</li></ol></section>
-
-<footer><div class="grid">
-<div><h3>MEDICAL SATHI</h3><p>A companion for patients and families to reach care quickly.</p></div>
-<div><h3>Quick links</h3><a href="#services">Services</a><br><a href="#doctors">Find Doctors</a><br><a href="#reports">History</a></div>
-<div><h3>Emergency</h3><p>Ambulance 108, national emergency 112</p><h3>Service areas</h3><p>Kanpur Nagar, Kanpur Dehat</p><p>Head office: Rania, Kanpur Dehat<br><a href="tel:+916392615114">+91 6392615114</a></p></div>
-</div><p class="muted">Disclaimer: MEDICAL SATHI is a booking and information platform. It does not give medical advice, diagnosis or treatment.</p></footer>
-<a class="btn wa" id="wa" target="_blank" rel="noopener">WhatsApp us</a>
-<dialog id="dlg"></dialog>
-
-<script>
-const HOTLINE='+916392615114', WHATSAPP='916392615114';
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+  <title>
+   MEDICAL SATHI
+  </title>
+  <style>
+   :root {
+  --ink:#22333f;
+  --mute:#5c6e7a;
+  --teal:#0b7a75;
+  --mint:#e3f6f1;
+  --line:#d5e6e3;
+  --red:#c81e2b;
+  box-sizing:border-box;
+  color-scheme:light;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)
+}
+* {
+  box-sizing:inherit
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:130px
+}
+body {
+  margin:0;
+  background:#fff;
+  color:var(--ink);
+  font:16px/1.55 system-ui,sans-serif
+}
+header {
+  position:sticky;
+  top:env(safe-area-inset-top,0);
+  background:#fff;
+  z-index:5;
+  border-bottom:1px solid var(--line)
+}
+.row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  align-items:center;
+  justify-content:space-between;
+  max-width:1100px;
+  margin:auto;
+  padding:8px 16px
+}
+.strip {
+  background:var(--mint);
+  font-size:14px
+}
+a {
+  color:var(--teal)
+}
+nav {
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  white-space:nowrap
+}
+nav a {
+  text-decoration:none;
+  color:var(--ink)
+}
+.logo {
+  font-weight:800;
+  font-size:21px;
+  color:var(--teal)
+}
+button,.btn {
+  font:600 15px system-ui,sans-serif;
+  border:1px solid var(--teal);
+  background:var(--teal);
+  color:#fff;
+  border-radius:8px;
+  padding:9px 16px;
+  cursor:pointer;
+  text-decoration:none
+}
+.alt {
+  background:#fff;
+  color:var(--teal)
+}
+.sos {
+  background:var(--red);
+  border-color:var(--red)
+}
+section,footer {
+  max-width:1100px;
+  margin:auto;
+  padding:44px 16px
+}
+h1 {
+  font-size:clamp(30px,5.5vw,52px);
+  line-height:1.12;
+  max-width:18ch;
+  margin:0 0 14px
+}
+h2 {
+  margin:0 0 18px;
+  font-size:28px
+}
+h3 {
+  margin:0 0 4px
+}
+.grid {
+  display:grid;
+  gap:14px;
+  grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))
+}
+.card {
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:flex-start
+}
+.card p {
+  margin:0
+}
+.muted {
+  color:var(--mute);
+  font-size:14px
+}
+.tag {
+  background:var(--mint);
+  border-radius:20px;
+  padding:2px 10px;
+  font-size:13px;
+  font-weight:600
+}
+.av {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:var(--mint);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  color:var(--teal)
+}
+.stats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 28px;
+  margin-top:28px;
+  font-weight:600
+}
+input,select,textarea {
+  font:inherit;
+  width:100%;
+  padding:9px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink)
+}
+label {
+  display:block;
+  font-size:14px;
+  font-weight:600
+}
+.filters {
+  display:grid;
+  gap:10px;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  margin-bottom:16px
+}
+dialog {
+  border:0;
+  border-radius:16px;
+  padding:20px;
+  width:min(480px,94vw);
+  max-height:90vh;
+  color:var(--ink)
+}
+dialog::backdrop {
+  background:#10262699
+}
+dialog form {
+  display:grid;
+  gap:10px
+}
+.days {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px
+}
+.days input {
+  width:auto
+}
+.warn {
+  border-left:4px solid var(--red);
+  padding:8px 12px;
+  background:#fff5f5;
+  font-size:14px
+}
+ol {
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  padding-left:20px;
+  font-weight:600
+}
+.wa {
+  position:fixed;
+  right:16px;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  background:#0f7a3d;
+  border-color:#0f7a3d;
+  z-index:6
+}
+footer {
+  border-top:1px solid var(--line);
+  padding-bottom:90px
+}
+:focus-visible {
+  outline:3px solid #f0a202;
+  outline-offset:2px
+}
+  </style>
+ </head>
+ <body>
+  <header>
+   <div class="row strip">
+    <span>
+     24/7 helpline
+     <a id="hot">
+     </a>
+     &middot; Ambulance
+     <a href="tel:108">
+      108
+     </a>
+     &middot; Emergency
+     <a href="tel:112">
+      112
+     </a>
+    </span>
+    <button class="sos" data-open="sos">
+     Emergency Callback / SOS
+    </button>
+   </div>
+   <div class="row">
+    <span class="logo">
+     ✚ MEDICAL SATHI
+    </span>
+    <nav>
+     <a href="#home">
+      Home
+     </a>
+     <a href="#services">
+      Services
+     </a>
+     <a href="#doctors">
+      Find Doctors
+     </a>
+     <a href="#services">
+      Book Appointment
+     </a>
+     <a data-add="" href="#">
+      Admin
+     </a>
+    </nav>
+    <button data-open="opd">
+     Book Now
+    </button>
+   </div>
+  </header>
+  <section id="home">
+   <h1>
+    Your Trusted 24/7 Healthcare Companion &mdash; Care When It Matters Most.
+   </h1>
+   <p>
+    Find doctors, request an ambulance, book OPD or IPD visits and lab tests, and ask for medicine delivery.
+   </p>
+   <a class="btn" href="#doctors">
+    Find a Doctor
+   </a>
+   <button class="sos" data-open="amb">
+    24/7 Emergency Ambulance
+   </button>
+   <div class="stats">
+    <span>
+     🕑 24/7 emergency support
+    </span>
+    <span>
+     🩺 Specialist directory
+    </span>
+    <span>
+     📍 Kanpur and Kanpur Dehat
+    </span>
+    <span>
+     ₹ Listed fees shown
+    </span>
+   </div>
+   <p class="warn">
+    Online requests are not watched by an ambulance service. In an emergency, call 108 or 112.
+   </p>
+  </section>
+  <section id="services">
+   <h2>
+    Services
+   </h2>
+   <div class="grid" id="svc">
+   </div>
+  </section>
+  <section id="doctors">
+   <h2>
+    Find a Doctor
+   </h2>
+   <div class="filters">
+    <input aria-label="Search" id="q" placeholder="Need, name, clinic or city (e.g. skin)"/>
+    <select aria-label="Specialization" id="fs">
+    </select>
+    <select aria-label="District" id="fd">
+    </select>
+    <select aria-label="Area" id="fa">
+    </select>
+    <select aria-label="Sort" id="so">
+     <option value="">
+      Best match
+     </option>
+     <option value="1">
+      Fee: low to high
+     </option>
+     <option value="-1">
+      Fee: high to low
+     </option>
+    </select>
+   </div>
+   <p>
+    <button class="alt" data-add="" hidden="" id="addbtn">
+     Add a doctor
+    </button>
+    <button class="alt" hidden="" id="out">
+     Log out
+    </button>
+    <span class="muted" id="count">
+    </span>
+   </p>
+   <div class="grid" id="list">
+   </div>
+   <p class="muted">
+    Listings and approximate fees were collected from Practo, HexaHealth and Apollo 24|7 pages on 27 December 2026. This is a partial list, not verified, and these doctors and hospitals are not MEDICAL SATHI partners. Confirm with the clinic before visiting.
+   </p>
+  </section>
+  <section hidden="" id="inbox">
+   <h2>
+    Admin: incoming requests
+   </h2>
+   <div class="grid" id="in">
+   </div>
+  </section>
+  <section id="reports">
+   <h2>
+    Reports and health history
+   </h2>
+   <p class="muted">
+    Your requests from this browser. Digital reports will appear here once a records system is connected.
+   </p>
+   <div class="grid" id="hist">
+   </div>
+  </section>
+  <section id="about">
+   <h2>
+    About MEDICAL SATHI
+   </h2>
+   <p>
+    <b>
+     Head office:
+    </b>
+    Rania, Kanpur Dehat, Uttar Pradesh
+    <br/>
+    <b>
+     Contact:
+    </b>
+    <a href="tel:+916392615114">
+     +91 6392615114
+    </a>
+   </p>
+  </section>
+  <section>
+   <h2>
+    How it works
+   </h2>
+   <ol>
+    <li>
+     Select a service or doctor
+    </li>
+    <li>
+     Choose date and time
+    </li>
+    <li>
+     Get confirmation
+    </li>
+    <li>
+     Get care
+    </li>
+   </ol>
+  </section>
+  <footer>
+   <div class="grid">
+    <div>
+     <h3>
+      MEDICAL SATHI
+     </h3>
+     <p>
+      A companion for patients and families to reach care quickly.
+     </p>
+    </div>
+    <div>
+     <h3>
+      Quick links
+     </h3>
+     <a href="#services">
+      Services
+     </a>
+     <br/>
+     <a href="#doctors">
+      Find Doctors
+     </a>
+     <br/>
+     <a href="#reports">
+      History
+     </a>
+    </div>
+    <div>
+     <h3>
+      Emergency
+     </h3>
+     <p>
+      Ambulance 108, national emergency 112
+     </p>
+     <h3>
+      Service areas
+     </h3>
+     <p>
+      Kanpur Nagar, Kanpur Dehat
+     </p>
+     <p>
+      Head office: Rania, Kanpur Dehat
+      <br/>
+      <a href="tel:+916392615114">
+       +91 6392615114
+      </a>
+     </p>
+    </div>
+   </div>
+   <p class="muted">
+    Disclaimer: MEDICAL SATHI is a booking and information platform. It does not give medical advice, diagnosis or treatment.
+   </p>
+  </footer>
+  <a class="btn wa" id="wa" rel="noopener" target="_blank">
+   WhatsApp us
+  </a>
+  <dialog id="dlg">
+  </dialog>
+  <script>
+   const HOTLINE='+916392615114', WHATSAPP='916392615114';
 const $=s=>document.querySelector(s), dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
@@ -185,6 +564,6 @@ $('#out').onclick=()=>api('/api/logout','POST',{}).then(()=>setAdmin(false));
 setInterval(()=>inbox().catch(()=>{}),30000);
 history_();
 (async()=>{try{docs=await api('/api/doctors');setAdmin((await api('/api/me')).admin)}catch{$('#list').innerHTML='<p>Cannot reach the server. Run “node server.js” and open http://localhost:3000</p>'}})();
-</script>
-</body>
+  </script>
+ </body>
 </html>
